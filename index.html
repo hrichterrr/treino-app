@@ -1,0 +1,1788 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Painel de Treino — Musculação & Aeróbico</title>
+<meta name="description" content="Planejador de treinos alternados de musculação e aeróbico, dieta e metas de performance." />
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #F3F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #E9EFF5;
+    --ink: #16202B;
+    --muted: #57677A;
+    --line: rgba(22,32,43,0.12);
+    --blue: #2458D9;
+    --blue-soft: #DCE7FB;
+    --green: #14966A;
+    --green-soft: #D7F3E6;
+    --pink: #E0397D;
+    --pink-soft: #FBDFEC;
+    --rest: #7C8A9B;
+    --rest-soft: #E7ECF2;
+    --danger: #C81E3A;
+    --focus: #2458D9;
+    --shadow: 0 1px 2px rgba(22,32,43,0.06), 0 8px 24px rgba(22,32,43,0.07);
+    --radius: 14px;
+    --font-display: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+    --reffe-dark: #0E0E0C;
+    --reffe-dark-2: #1C1A16;
+    --reffe-gold: #C9A36B;
+    --reffe-gold-soft: rgba(201,163,107,0.16);
+    --reffe-cream: #FBF8F1;
+    --reffe-line: rgba(251,248,241,0.16);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0F151D;
+      --surface: #19212C;
+      --surface-2: #212B38;
+      --ink: #E9F0F7;
+      --muted: #96A6B8;
+      --line: rgba(233,240,247,0.14);
+      --blue: #6E9CFF;
+      --blue-soft: #1D2C4D;
+      --green: #45D6A0;
+      --green-soft: #15332A;
+      --pink: #FF74AC;
+      --pink-soft: #3C2033;
+      --rest: #96A6B8;
+      --rest-soft: #232D38;
+      --danger: #FF7185;
+      --focus: #6E9CFF;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0F151D; --surface: #19212C; --surface-2: #212B38; --ink: #E9F0F7; --muted: #96A6B8;
+    --line: rgba(233,240,247,0.14); --blue: #6E9CFF; --blue-soft: #1D2C4D; --green: #45D6A0;
+    --green-soft: #15332A; --rest: #96A6B8; --rest-soft: #232D38; --pink: #FF74AC; --pink-soft: #3C2033;
+    --danger: #FF7185; --focus: #6E9CFF; --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+  :root[data-theme="light"] {
+    --bg: #F3F6F9; --surface: #FFFFFF; --surface-2: #E9EFF5; --ink: #16202B; --muted: #57677A;
+    --line: rgba(22,32,43,0.12); --blue: #2458D9; --blue-soft: #DCE7FB; --green: #14966A;
+    --green-soft: #D7F3E6; --rest: #7C8A9B; --rest-soft: #E7ECF2; --pink: #E0397D; --pink-soft: #FBDFEC;
+    --danger: #C81E3A; --focus: #2458D9; --shadow: 0 1px 2px rgba(22,32,43,0.06), 0 8px 24px rgba(22,32,43,0.07);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    padding-bottom: 4rem;
+  }
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: clamp(1rem, 4vw, 2rem);
+  }
+
+  /* ---------- Header ---------- */
+  header.top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: clamp(1.25rem, 4vw, 2rem) clamp(1rem, 4vw, 2rem) 0;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .brand .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--blue);
+    font-weight: 600;
+  }
+  .brand h1 {
+    margin: 0;
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .brand p.sub {
+    margin: 0.1rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .pillars {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin: 0.9rem 0 0;
+  }
+  .pillar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem 0.35rem 0.4rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  .pillar .badge {
+    width: 1.5rem;
+    height: 1.5rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface);
+  }
+  .pillar.forca { background: var(--green-soft); color: var(--green); }
+  .pillar.cardio { background: var(--blue-soft); color: var(--blue); }
+  .pillar.dieta { background: var(--pink-soft); color: var(--pink); }
+  .pulse-line { margin: 1rem 0 0; max-width: 420px; }
+  .pulse-line svg { width: 100%; height: 30px; display: block; }
+  .pulse-line polyline { fill: none; stroke: var(--green); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+  @media (prefers-reduced-motion: no-preference) {
+    .brand .eyebrow, .brand h1, .brand p.sub, .brand .pillars {
+      animation: introFadeUp 0.6s ease both;
+    }
+    .brand h1 { animation-delay: 0.08s; }
+    .brand p.sub { animation-delay: 0.16s; }
+    .brand .pillars { animation-delay: 0.26s; }
+    .pulse-line polyline {
+      stroke-dasharray: 460;
+      stroke-dashoffset: 460;
+      animation: drawPulse 1.3s ease-out 0.55s forwards;
+    }
+  }
+  @keyframes introFadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drawPulse {
+    to { stroke-dashoffset: 0; }
+  }
+  #themeToggle {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    border-radius: 999px;
+    width: 2.4rem;
+    height: 2.4rem;
+    font-size: 1.1rem;
+    cursor: pointer;
+    flex: none;
+  }
+  #themeToggle:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* ---------- Cards / sections ---------- */
+  section.card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: clamp(1.1rem, 3vw, 1.75rem);
+    margin-top: 1.25rem;
+  }
+  h2.section-title {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 800;
+    margin: 0 0 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  h2.section-title .title-badge {
+    width: 1.9rem;
+    height: 1.9rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+  }
+  h2.section-title .title-badge.blue { background: var(--blue-soft); color: var(--blue); }
+  h2.section-title .title-badge.green { background: var(--green-soft); color: var(--green); }
+  h2.section-title .title-badge.pink { background: var(--pink-soft); color: var(--pink); }
+
+  /* ---------- Premium ---------- */
+  section.premium-card { border-color: var(--pink); }
+  .premium-box {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.25rem;
+    background: var(--pink-soft);
+    border: 1px solid var(--pink);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+  }
+  .premium-info { flex: 1 1 260px; }
+  .premium-price {
+    font-family: var(--font-mono);
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--pink);
+    margin: 0 0 0.6rem;
+  }
+  .premium-price span {
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    font-family: var(--font-body);
+  }
+  .premium-features { margin: 0; padding-left: 1.1rem; font-size: 0.88rem; }
+  .premium-features li { margin-bottom: 0.35rem; }
+  .premium-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    min-width: 200px;
+  }
+  .premium-note { font-size: 0.78rem; color: var(--muted); margin: 0; max-width: 240px; }
+
+  /* ---------- Premium detail page ---------- */
+  section.premium-hero { border-color: var(--pink); background: var(--pink-soft); }
+  .premium-hero .eyebrow-pink {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--pink);
+    font-weight: 700;
+  }
+  .premium-hero h2 { margin: 0.4rem 0 0.6rem; font-size: 1.35rem; text-wrap: balance; }
+  .premium-hero p { margin: 0; color: var(--ink); font-size: 0.95rem; max-width: 60ch; }
+  .beneficios-list { margin: 0; padding-left: 1.2rem; }
+  .beneficios-list li { margin-bottom: 0.6rem; font-size: 0.94rem; }
+  .meso-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.85rem;
+  }
+  .semana-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    background: var(--surface-2);
+    border-top: 3px solid var(--rest);
+  }
+  .semana-card.s1 { border-top-color: var(--blue); }
+  .semana-card.s2 { border-top-color: var(--green); }
+  .semana-card.s3 { border-top-color: var(--pink); }
+  .semana-card.s4 { border-top-color: var(--rest); }
+  .semana-card .semana-num {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .semana-card h3 { margin: 0.2rem 0 0.5rem; font-size: 1rem; }
+  .semana-card p { margin: 0 0 0.4rem; font-size: 0.84rem; }
+  .semana-card p:last-child { margin-bottom: 0; }
+  .semana-card p strong { color: var(--ink); }
+  .voltar-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-bottom: 0.25rem;
+  }
+
+  /* ---------- Como funciona ---------- */
+  .how-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+  .how-step {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 1rem 1.1rem;
+    background: var(--surface-2);
+  }
+  .how-step .badge {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.6rem;
+  }
+  .how-step.s1 .badge { background: var(--blue-soft); color: var(--blue); }
+  .how-step.s2 .badge { background: var(--green-soft); color: var(--green); }
+  .how-step.s3 .badge { background: var(--pink-soft); color: var(--pink); }
+  .how-step h3 {
+    margin: 0 0 0.3rem;
+    font-size: 0.98rem;
+    font-weight: 800;
+  }
+  .how-step p {
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+
+  /* ---------- Reffê brand banner ---------- */
+  section.reffe-banner {
+    background: linear-gradient(135deg, var(--reffe-dark) 0%, var(--reffe-dark-2) 100%);
+    border: 1px solid var(--reffe-gold);
+    color: var(--reffe-cream);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+  .reffe-banner-content { flex: 1 1 340px; }
+  .reffe-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--reffe-gold);
+    font-weight: 600;
+  }
+  .reffe-wordmark {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: clamp(2rem, 6vw, 2.8rem);
+    margin: 0.2rem 0 0.3rem;
+    color: var(--reffe-cream);
+    letter-spacing: -0.01em;
+  }
+  .reffe-tagline {
+    font-family: Georgia, serif;
+    font-size: 1.05rem;
+    color: var(--reffe-cream);
+    margin: 0 0 0.75rem;
+  }
+  .reffe-desc {
+    font-size: 0.9rem;
+    color: rgba(251,248,241,0.82);
+    max-width: 56ch;
+    margin: 0 0 1.1rem;
+  }
+  .reffe-stats {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.2rem;
+  }
+  .reffe-stat {
+    font-size: 0.78rem;
+    color: rgba(251,248,241,0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+  }
+  .reffe-stat strong {
+    color: var(--reffe-gold);
+    font-family: var(--font-mono);
+    font-size: 1.05rem;
+  }
+  .reffe-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--reffe-gold);
+    color: var(--reffe-dark);
+    font-weight: 700;
+    padding: 0.65rem 1.25rem;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: 0.9rem;
+  }
+  .reffe-cta:hover { filter: brightness(1.08); }
+  .reffe-cta:focus-visible { outline: 2px solid var(--reffe-cream); outline-offset: 2px; }
+  .reffe-banner-icon { flex: none; color: var(--reffe-gold); opacity: 0.9; }
+  .reffe-banner-icon svg { width: clamp(90px, 14vw, 140px); height: auto; display: block; }
+  @media (max-width: 640px) {
+    .reffe-banner { flex-direction: column; align-items: flex-start; }
+    .reffe-banner-icon { align-self: center; }
+  }
+
+  /* ---------- Form ---------- */
+  form#perfilForm .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .field { display: flex; flex-direction: column; gap: 0.35rem; }
+  .field label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .field input, .field select {
+    font: inherit;
+    font-family: var(--font-body);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 0.62rem 0.7rem;
+    font-size: 1rem;
+  }
+  .field input:focus-visible, .field select:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+  .radio-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .radio-row label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.55rem 0.8rem;
+    font-size: 0.92rem;
+    font-weight: 600;
+    text-transform: none;
+    letter-spacing: 0;
+    color: var(--ink);
+    cursor: pointer;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .radio-row input { accent-color: var(--blue); }
+  .days-grid {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .days-grid label {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  .days-grid input { accent-color: var(--green); }
+  .days-grid label:has(input:checked) {
+    background: var(--green-soft);
+    border-color: var(--green);
+    color: var(--green);
+  }
+  .field .error {
+    color: var(--danger);
+    font-size: 0.78rem;
+    min-height: 1em;
+  }
+  .actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.4rem;
+    flex-wrap: wrap;
+  }
+  button.primary, button.ghost {
+    font: inherit;
+    font-weight: 700;
+    border-radius: 10px;
+    padding: 0.78rem 1.4rem;
+    cursor: pointer;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+  }
+  button.primary {
+    background: var(--pink);
+    color: #FFFFFF;
+  }
+  button.primary:hover { filter: brightness(1.08); }
+  button.ghost {
+    background: transparent;
+    border-color: var(--line);
+    color: var(--ink);
+  }
+  button.ghost:hover { background: var(--surface-2); }
+  button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* ---------- Results ---------- */
+  #resultados { display: none; }
+  #resultados.show { display: block; }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 0.85rem;
+  }
+  .stat {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 0.9rem 1rem;
+  }
+  .stat .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .stat .value {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-top: 0.2rem;
+  }
+  .stat .value small {
+    font-size: 0.62em;
+    color: var(--muted);
+    font-family: var(--font-body);
+    font-weight: 600;
+  }
+  .stat .note {
+    font-size: 0.76rem;
+    color: var(--muted);
+    margin-top: 0.15rem;
+  }
+  .stat.accent-pink { border-color: var(--pink); background: var(--pink-soft); }
+
+  /* weekly plan */
+  .week-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .day-card {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    overflow: hidden;
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+  }
+  .day-card .day-head {
+    padding: 0.7rem 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .day-card .day-name {
+    font-weight: 800;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    padding: 0.22rem 0.6rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+  .day-card.forca { border-top: 3px solid var(--green); }
+  .day-card.cardio { border-top: 3px solid var(--blue); }
+  .day-card.descanso { border-top: 3px solid var(--rest); }
+  .chip.forca { background: var(--green-soft); color: var(--green); }
+  .chip.cardio { background: var(--blue-soft); color: var(--blue); }
+  .chip.descanso { background: var(--rest-soft); color: var(--rest); }
+
+  .day-card .day-body { padding: 0.85rem 0.9rem 1rem; flex: 1; }
+  .day-content { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+  .day-info { flex: 1 1 220px; min-width: 200px; }
+  .day-exercises { flex: 2 1 320px; min-width: 240px; margin: 0; padding: 0; list-style: none; font-size: 0.88rem; }
+  .day-card .titulo { font-weight: 700; margin: 0 0 0.35rem; font-size: 0.98rem; }
+  .day-card .titulo .duracao {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    font-size: 0.72rem;
+    color: var(--green);
+    background: var(--green-soft);
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .day-card .aquecimento {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0 0 0.5rem;
+  }
+  .day-card .prescricao {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 0.55rem;
+  }
+  .day-card ul { margin: 0; padding: 0; list-style: none; font-size: 0.88rem; }
+  .exercicio { border-bottom: 1px solid var(--line); padding: 0.4rem 0; }
+  .exercicio:last-child { border-bottom: none; }
+  .exercicio summary.ex-name {
+    list-style: none;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: var(--line);
+    text-underline-offset: 3px;
+  }
+  .exercicio summary.ex-name::-webkit-details-marker { display: none; }
+  .exercicio summary.ex-name::marker { content: ''; display: none; }
+  .exercicio summary.ex-name:hover,
+  .exercicio[open] summary.ex-name {
+    color: var(--pink);
+    text-decoration-color: var(--pink);
+  }
+  .exercicio-detalhe { padding: 0.5rem 0 0.15rem; }
+  .exercicio-detalhe p { margin: 0 0 0.4rem; font-size: 0.84rem; color: var(--muted); }
+  .exercicio-detalhe a {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--pink);
+    text-decoration: none;
+  }
+  .exercicio-detalhe a:hover { text-decoration: underline; }
+  .day-card .descanso-txt { color: var(--muted); font-size: 0.88rem; }
+
+  /* diet meals */
+  .diet-note {
+    grid-column: 1 / -1;
+    background: var(--pink-soft);
+    border: 1px solid var(--pink);
+    border-radius: 10px;
+    padding: 0.75rem 0.95rem;
+    font-size: 0.86rem;
+    color: var(--ink);
+    margin: 0 0 0.1rem;
+  }
+  .reffe-note {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    background: var(--reffe-dark);
+    border: 1px solid var(--reffe-gold);
+    border-radius: 10px;
+    padding: 0.8rem 1rem;
+    font-size: 0.84rem;
+    color: var(--reffe-cream);
+    margin: 0 0 0.1rem;
+  }
+  .reffe-note p { margin: 0; }
+  .reffe-note strong { color: var(--reffe-gold); }
+  .reffe-note-icon { flex: none; margin-top: 0.1rem; color: var(--reffe-gold); }
+  .diet-meal-reffe .reffe-foto {
+    flex: none;
+    width: 2.1rem;
+    height: 2.1rem;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--reffe-dark);
+    color: var(--reffe-gold);
+    border: 1px solid var(--reffe-gold);
+  }
+  .diet-meal-reffe {
+    margin: 0.55rem 0 0;
+    padding-top: 0.55rem;
+    border-top: 1px dashed var(--line);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .diet-meal-reffe span {
+    font-size: 0.78rem;
+    color: var(--ink);
+    line-height: 1.4;
+  }
+  .diet-meal-reffe-meta { color: var(--muted); }
+  .diet-meal-reffe .reffe-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    background: var(--reffe-dark);
+    color: var(--reffe-gold);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    padding: 0.15rem 0.4rem;
+    border-radius: 4px;
+    margin-right: 0.3rem;
+    vertical-align: 1px;
+  }
+  .diet-blurb {
+    font-size: 0.78rem;
+    font-style: italic;
+    color: var(--muted);
+    margin: 0 0 0.75rem;
+  }
+  .diet-meals-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+  }
+  .diet-meal {
+    flex: 1 1 220px;
+    min-width: 200px;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+  }
+  .diet-meal-name {
+    font-weight: 800;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--pink);
+    margin-bottom: 0.2rem;
+  }
+  .diet-meal p { margin: 0; font-size: 0.88rem; }
+
+  .tips-list { margin: 0; padding-left: 1.2rem; }
+  .tips-list li { margin-bottom: 0.55rem; font-size: 0.94rem; }
+
+  .disclaimer {
+    font-size: 0.8rem;
+    color: var(--muted);
+    border-top: 1px solid var(--line);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+  }
+
+  footer.appfoot {
+    max-width: 960px;
+    margin: 2rem auto 0;
+    padding: 0 clamp(1rem, 4vw, 2rem);
+    color: var(--muted);
+    font-size: 0.8rem;
+    text-align: center;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    section.card { animation: rise 0.35s ease both; }
+    @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="brand">
+    <span class="eyebrow">Planejador de treino & dieta</span>
+    <h1>Musculação + Aeróbico</h1>
+    <p class="sub">Uma vida mais saudável começa quando treino e alimentação caminham juntos. Monte sua semana alternando força e cardio, alinhe a dieta e viva com mais energia todos os dias.</p>
+    <div class="pillars">
+      <span class="pillar forca"><span class="badge">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/><rect x="4" y="7" width="2.5" height="10" rx="1"/><rect x="17.5" y="7" width="2.5" height="10" rx="1"/><line x1="6.5" y1="12" x2="17.5" y2="12"/></svg>
+      </span>Força</span>
+      <span class="pillar cardio"><span class="badge">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,12 6,12 9,4 13,20 16,12 23,12"/></svg>
+      </span>Cardio</span>
+      <span class="pillar dieta"><span class="badge">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg>
+      </span>Dieta</span>
+    </div>
+    <div class="pulse-line" aria-hidden="true">
+      <svg viewBox="0 0 400 40" preserveAspectRatio="none">
+        <polyline points="0,20 130,20 150,6 172,34 192,20 400,20" />
+      </svg>
+    </div>
+  </div>
+  <button id="themeToggle" type="button" aria-label="Alternar tema claro/escuro" title="Alternar tema">🌓</button>
+</header>
+
+<div class="wrap" id="mainView">
+
+  <section class="card">
+    <h2 class="section-title">
+      <span class="title-badge blue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><path d="M7 14l3 3 6-6"/></svg></span>
+      Como funciona
+    </h2>
+    <div class="how-grid">
+      <div class="how-step s1">
+        <span class="badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>
+        <h3>1. Conte sobre você</h3>
+        <p>Peso, altura, idade, rotina diária e objetivo principal.</p>
+      </div>
+      <div class="how-step s2">
+        <span class="badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/></svg></span>
+        <h3>2. Escolha o ritmo</h3>
+        <p>Nível de treino, dias disponíveis na semana e preferência alimentar.</p>
+      </div>
+      <div class="how-step s3">
+        <span class="badge"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/><path d="M7 14l3 3 6-6"/></svg></span>
+        <h3>3. Receba seu plano</h3>
+        <p>Metas calóricas, semana alternando força e cardio, e dieta sugerida — tudo calculado na hora.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card reffe-banner">
+    <div class="reffe-banner-content">
+      <span class="reffe-eyebrow">Em parceria com</span>
+      <h2 class="reffe-wordmark">Reffê</h2>
+      <p class="reffe-tagline">Comida de verdade no escritório.</p>
+      <p class="reffe-desc">As geladeiras Reffê do seu prédio trazem pratos de restaurantes parceiros, congelados a −18 °C e prontos em 5 minutos no micro-ondas. Este painel usa o cardápio real da Reffê para sugerir o prato certo pra cada dia de treino — sem você precisar cozinhar.</p>
+      <div class="reffe-stats">
+        <div class="reffe-stat"><strong>4</strong>cozinhas parceiras</div>
+        <div class="reffe-stat"><strong>5 min</strong>no micro-ondas</div>
+        <div class="reffe-stat"><strong>PIX</strong>cartão e VR</div>
+      </div>
+      <a class="reffe-cta" href="https://reffe.com.br" target="_blank" rel="noopener noreferrer">Conhecer a Reffê ↗</a>
+    </div>
+    <div class="reffe-banner-icon">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="9.5" x2="19" y2="9.5"/><line x1="7.5" y1="4.5" x2="7.5" y2="6.5"/><line x1="7.5" y1="12" x2="7.5" y2="14"/><line x1="12" y1="12" x2="16.5" y2="12"/><line x1="12" y1="15" x2="16.5" y2="15"/></svg>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">
+      <span class="title-badge blue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-7 8-7s8 3 8 7"/></svg></span>
+      Seu perfil
+    </h2>
+    <form id="perfilForm" novalidate>
+      <div class="grid">
+        <div class="field">
+          <label for="nome">Nome</label>
+          <input type="text" id="nome" name="nome" placeholder="Como podemos te chamar" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="idade">Idade (anos)</label>
+          <input type="number" id="idade" name="idade" min="14" max="90" required inputmode="numeric" />
+          <span class="error" id="err-idade"></span>
+        </div>
+        <div class="field">
+          <label for="peso">Peso (kg)</label>
+          <input type="number" id="peso" name="peso" min="30" max="300" step="0.1" required inputmode="decimal" />
+          <span class="error" id="err-peso"></span>
+        </div>
+        <div class="field">
+          <label for="altura">Altura (cm)</label>
+          <input type="number" id="altura" name="altura" min="120" max="230" required inputmode="numeric" />
+          <span class="error" id="err-altura"></span>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:1rem;">
+        <label>Sexo biológico (usado no cálculo metabólico)</label>
+        <div class="radio-row">
+          <label><input type="radio" name="sexo" value="M" required /> Masculino</label>
+          <label><input type="radio" name="sexo" value="F" /> Feminino</label>
+        </div>
+        <span class="error" id="err-sexo"></span>
+      </div>
+
+      <div class="grid" style="margin-top:1rem;">
+        <div class="field">
+          <label for="nivelAtividade">Rotina diária (fora do treino)</label>
+          <select id="nivelAtividade" name="nivelAtividade">
+            <option value="sedentario">Sedentária (trabalho sentado, pouco movimento)</option>
+            <option value="leve">Levemente ativa (caminha bastante, em pé)</option>
+            <option value="moderado" selected>Moderadamente ativa</option>
+            <option value="ativo">Ativa (trabalho físico ou muito movimento)</option>
+            <option value="muitoAtivo">Muito ativa (trabalho braçal intenso)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="objetivo">Objetivo principal</label>
+          <select id="objetivo" name="objetivo">
+            <option value="emagrecimento">Emagrecimento / definição</option>
+            <option value="hipertrofia" selected>Ganho de massa muscular</option>
+            <option value="manutencao">Manutenção / saúde geral</option>
+            <option value="performance">Performance / condicionamento</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="nivelTreino">Nível de treino</label>
+          <select id="nivelTreino" name="nivelTreino">
+            <option value="iniciante">Iniciante (0-6 meses)</option>
+            <option value="intermediario" selected>Intermediário (6 meses - 2 anos)</option>
+            <option value="avancado">Avançado (2+ anos)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Quais dias você treina?</label>
+          <div class="days-grid">
+            <label><input type="checkbox" name="diasTreino" value="Segunda" checked /> Seg</label>
+            <label><input type="checkbox" name="diasTreino" value="Terça" checked /> Ter</label>
+            <label><input type="checkbox" name="diasTreino" value="Quarta" /> Qua</label>
+            <label><input type="checkbox" name="diasTreino" value="Quinta" checked /> Qui</label>
+            <label><input type="checkbox" name="diasTreino" value="Sexta" checked /> Sex</label>
+            <label><input type="checkbox" name="diasTreino" value="Sábado" /> Sáb</label>
+            <label><input type="checkbox" name="diasTreino" value="Domingo" /> Dom</label>
+          </div>
+          <span class="error" id="err-diasTreino"></span>
+        </div>
+        <div class="field">
+          <label for="restricao">Preferência alimentar</label>
+          <select id="restricao" name="restricao">
+            <option value="carnivora" selected>Carnívora (recomendada)</option>
+            <option value="vegano">Vegana</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="primary">Gerar meu plano</button>
+        <button type="button" class="ghost" id="resetBtn">Novo cálculo</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card" id="resultados">
+    <h2 class="section-title">
+      <span class="title-badge pink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg></span>
+      Seu painel
+    </h2>
+    <div class="stat-grid" id="statGrid"></div>
+
+    <h2 class="section-title" style="margin-top:1.75rem;">
+      <span class="title-badge green"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/><rect x="4" y="7" width="2.5" height="10" rx="1"/><rect x="17.5" y="7" width="2.5" height="10" rx="1"/><line x1="6.5" y1="12" x2="17.5" y2="12"/></svg></span>
+      Semana de treino
+    </h2>
+    <div class="week-grid" id="weekGrid"></div>
+
+    <h2 class="section-title" style="margin-top:1.75rem;">
+      <span class="title-badge pink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+      Sugestão de dieta
+    </h2>
+    <div class="week-grid" id="dietWeekGrid"></div>
+
+    <h2 class="section-title" style="margin-top:1.75rem;">
+      <span class="title-badge blue"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></span>
+      Dicas de performance
+    </h2>
+    <ul class="tips-list" id="tipsList"></ul>
+
+    <p class="disclaimer">Este painel oferece estimativas gerais com base em fórmulas de referência (Mifflin-St Jeor) e práticas comuns de treino. Não substitui a avaliação de um educador físico, nutricionista ou médico — ajuste conforme sua resposta individual e condições de saúde.</p>
+  </section>
+
+  <section class="card premium-card">
+    <h2 class="section-title">
+      <span class="title-badge pink"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2l2.9 6.26L21.8 9l-5 4.87L18.2 21 12 17.27 5.8 21l1.4-7.13-5-4.87 6.9-.74L12 2z"/></svg></span>
+      Plano Premium
+    </h2>
+    <div class="premium-box">
+      <div class="premium-info">
+        <p class="premium-price">R$ 29,90<span>/mês</span></p>
+        <ul class="premium-features">
+          <li>Treino semanal diferente toda semana — sem repetir a mesma divisão e os mesmos exercícios do plano gratuito.</li>
+          <li>Dieta com muito mais alternância — cardápios e combinações variando a cada semana.</li>
+        </ul>
+      </div>
+      <div class="premium-cta">
+        <button type="button" class="primary" id="premiumBtn">Conhecer plano premium</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="appfoot">Seus dados ficam salvos apenas neste dispositivo (localStorage). Nada é enviado para servidores.</footer>
+</div>
+
+<div class="wrap" id="premiumView" hidden>
+
+  <button type="button" class="ghost voltar-link" id="voltarBtn">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,18 9,12 15,6"/></svg>
+    Voltar ao plano gratuito
+  </button>
+
+  <section class="card premium-hero">
+    <span class="eyebrow-pink">Plano Premium</span>
+    <h2>Um mesociclo completo de 4 semanas — treino e dieta evoluindo toda semana</h2>
+    <p>No plano gratuito, a mesma divisão de treino se repete toda semana. No Premium, você recebe um mesociclo planejado: o treino muda de semana a semana com progressão real de carga (e uma semana de deload para recuperar), e o cardápio nunca se repete — para você treinar por mais tempo sem estagnar e sem enjoar da dieta.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">
+      <span class="title-badge pink"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 2l2.9 6.26L21.8 9l-5 4.87L18.2 21 12 17.27 5.8 21l1.4-7.13-5-4.87 6.9-.74L12 2z"/></svg></span>
+      O que muda no Premium
+    </h2>
+    <ul class="beneficios-list">
+      <li><strong>Mesociclo de 4 semanas com periodização real</strong> — o treino muda toda semana, nunca repete a mesma divisão duas vezes seguidas.</li>
+      <li><strong>Progressão de carga planejada</strong>, incluindo uma semana de deload para o corpo recuperar antes de recomeçar o ciclo.</li>
+      <li><strong>Técnicas avançadas de intensidade</strong> (bi-set, drop-set) nas semanas de pico, para quebrar platôs.</li>
+      <li><strong>Cardápio novo toda semana</strong> — muito mais variedade de cortes, temperos e formas de preparo.</li>
+      <li><strong>Ajuste automático de calorias por semana</strong> — refeição livre estratégica no pico, redução leve na semana de deload.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">
+      <span class="title-badge blue"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="20" x2="4" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="20" y1="20" x2="20" y2="14"/></svg></span>
+      Visão geral do mesociclo
+    </h2>
+    <div class="meso-grid">
+      <div class="semana-card s1">
+        <span class="semana-num">Semana 1</span>
+        <h3>Adaptação</h3>
+        <p><strong>Foco:</strong> aprender a técnica e ambientar o corpo à rotina.</p>
+        <p><strong>Treino:</strong> mesma divisão do plano gratuito, cargas moderadas (RPE 6), foco total em execução.</p>
+        <p><strong>Dieta:</strong> calorias de manutenção, cardápio simples para o corpo se adaptar.</p>
+      </div>
+      <div class="semana-card s2">
+        <span class="semana-num">Semana 2</span>
+        <h3>Volume</h3>
+        <p><strong>Foco:</strong> aumentar o estímulo de treino.</p>
+        <p><strong>Treino:</strong> +1 exercício por grupo muscular, bi-set no último exercício de cada grupo.</p>
+        <p><strong>Dieta:</strong> cardápio totalmente novo — nenhuma repetição da semana 1.</p>
+      </div>
+      <div class="semana-card s3">
+        <span class="semana-num">Semana 3</span>
+        <h3>Intensidade</h3>
+        <p><strong>Foco:</strong> pico de esforço do mesociclo.</p>
+        <p><strong>Treino:</strong> cargas mais altas (RPE 9), drop-set no último exercício de cada grupo.</p>
+        <p><strong>Dieta:</strong> inclui uma refeição livre estratégica no fim de semana, calculada para não sair do objetivo.</p>
+      </div>
+      <div class="semana-card s4">
+        <span class="semana-num">Semana 4</span>
+        <h3>Deload</h3>
+        <p><strong>Foco:</strong> recuperar antes do próximo mesociclo.</p>
+        <p><strong>Treino:</strong> volume reduzido (~30% a menos), cargas leves, foco em mobilidade.</p>
+        <p><strong>Dieta:</strong> leve redução calórica, mais vegetais e hidratação.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">
+      <span class="title-badge green"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/><rect x="4" y="7" width="2.5" height="10" rx="1"/><rect x="17.5" y="7" width="2.5" height="10" rx="1"/><line x1="6.5" y1="12" x2="17.5" y2="12"/></svg></span>
+      Exemplo real — Segunda-feira da Semana 2 (Volume)
+    </h2>
+    <div class="day-card forca">
+      <div class="day-head"><span class="day-name">Segunda · Semana 2</span><span class="chip forca">Força</span></div>
+      <div class="day-body"><div class="day-content">
+        <div class="day-info">
+          <p class="titulo">Push — Peito, Ombro e Tríceps <span class="duracao">≈ 65-75 min</span></p>
+          <p class="aquecimento">Aquecimento: 5-8 min de mobilidade + 1 série leve do primeiro exercício.</p>
+          <p class="prescricao">4 séries × 8-12 rep · descanso 60-90s + bi-set (sem descanso) no último exercício de cada grupo</p>
+        </div>
+        <ul class="day-exercises" id="premiumExList"></ul>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="section-title">
+      <span class="title-badge pink"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.2"/></svg></span>
+      Cardápio da Segunda — Semana 2
+    </h2>
+    <p class="diet-blurb">Repare que não repete nenhum prato da semana 1 — no Premium o cardápio é sempre novo.</p>
+    <div class="diet-meals-row">
+      <div class="diet-meal"><div class="diet-meal-name">Café da manhã</div><p>Ovos mexidos com queijo + café. Na semana 1, o café da manhã era só ovos cozidos — aqui já vem diferente.</p></div>
+      <div class="diet-meal"><div class="diet-meal-name">Almoço</div><p>Cupim assado + arroz + salada de rúcula com tomate.</p></div>
+      <div class="diet-meal"><div class="diet-meal-name">Jantar</div><p>Coxa de frango grelhada + batata-doce + brócolis.</p></div>
+    </div>
+  </section>
+
+  <section class="card premium-hero">
+    <p class="premium-price">R$ 29,90<span>/mês</span></p>
+    <div class="premium-cta">
+      <button type="button" class="primary" id="premiumBtnFinal">Assinar Premium</button>
+      <p class="premium-note" id="premiumNoteFinal" hidden>🔒 Em breve — este botão ainda não está conectado a um pagamento de verdade.</p>
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------------- Theme toggle ---------------- */
+  var root = document.documentElement;
+  var themeBtn = document.getElementById('themeToggle');
+  var savedTheme = localStorage.getItem('treinoapp_theme');
+  if (savedTheme) root.setAttribute('data-theme', savedTheme);
+  themeBtn.addEventListener('click', function () {
+    var current = root.getAttribute('data-theme');
+    var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var effectiveCurrent = current || (prefersDark ? 'dark' : 'light');
+    var next = effectiveCurrent === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('treinoapp_theme', next);
+  });
+
+  /* ---------------- Exercise pools ---------------- */
+  var pools = {
+    peito: ['Supino reto (barra ou halteres)', 'Supino inclinado com halteres', 'Crucifixo ou cross-over', 'Flexão de braço'],
+    costas: ['Puxada frontal (pulley)', 'Remada baixa (cabo)', 'Remada curvada (barra)', 'Remada unilateral (halter)', 'Barra fixa (livre ou assistida)'],
+    ombro: ['Desenvolvimento com halteres', 'Elevação lateral', 'Elevação posterior', 'Desenvolvimento militar (barra)'],
+    biceps: ['Rosca direta (barra)', 'Rosca alternada (halteres)', 'Rosca scott'],
+    triceps: ['Tríceps corda (polia)', 'Tríceps testa', 'Mergulho no banco'],
+    quadriceps: ['Agachamento livre', 'Leg press 45°', 'Cadeira extensora', 'Afundo ou passada'],
+    posterior: ['Stiff (levantamento romeno)', 'Mesa flexora', 'Cadeira flexora', 'Elevação pélvica (hip thrust)'],
+    panturrilha: ['Panturrilha em pé', 'Panturrilha sentado'],
+    core: ['Prancha abdominal', 'Elevação de pernas', 'Prancha lateral', 'Abdominal na polia']
+  };
+
+  var exercicioInfo = {
+    'Supino reto (barra ou halteres)': 'Deitado no banco, desça a barra (ou halteres) até quase tocar o peito e empurre para cima até esticar os braços, sem travar os cotovelos com força.',
+    'Supino inclinado com halteres': 'Banco inclinado a 30-45°. Empurre os halteres para cima a partir da altura do peito, controlando a descida.',
+    'Crucifixo ou cross-over': 'Braços levemente flexionados, abra os pesos (ou cabos) para os lados como um abraço e traga de volta ao centro, sem usar impulso.',
+    'Flexão de braço': 'Corpo reto da cabeça aos pés, desça até o peito quase tocar o chão e empurre de volta, cotovelos a cerca de 45° do corpo.',
+    'Puxada frontal (pulley)': 'Puxe a barra até a altura do queixo/peito, levando os cotovelos para baixo e para trás, sem jogar o corpo.',
+    'Remada baixa (cabo)': 'Sentado, puxe o cabo até a barriga, aproximando as escápulas, mantendo a coluna neutra.',
+    'Remada curvada (barra)': 'Tronco inclinado à frente, puxe a barra em direção à barriga, cotovelos próximos ao corpo.',
+    'Remada unilateral (halter)': 'Um joelho e uma mão apoiados no banco, puxe o halter até a lateral do tronco.',
+    'Barra fixa (livre ou assistida)': 'Pegada pronada (palmas para frente), puxe o corpo até o queixo passar da barra, descendo com controle.',
+    'Desenvolvimento com halteres': 'Sentado ou em pé, empurre os halteres para cima até quase esticar os braços, sem bater um no outro.',
+    'Elevação lateral': 'Halteres ao lado do corpo, eleve os braços até a altura dos ombros, cotovelos levemente flexionados.',
+    'Elevação posterior': 'Tronco inclinado à frente, eleve os halteres para os lados, focando nos ombros de trás.',
+    'Desenvolvimento militar (barra)': 'Em pé, empurre a barra do peito para cima até esticar os braços, sem arquear demais a lombar.',
+    'Rosca direta (barra)': 'Cotovelos fixos ao lado do corpo, flexione os braços trazendo a barra até o peito.',
+    'Rosca alternada (halteres)': 'Flexione um braço de cada vez, girando o punho para cima ao subir.',
+    'Rosca scott': 'Braços apoiados no banco scott, flexione até quase tocar o ombro, sem soltar de golpe na descida.',
+    'Tríceps corda (polia)': 'Cotovelos colados ao corpo, estenda os braços puxando a corda para baixo e abrindo as mãos no final.',
+    'Tríceps testa': 'Deitado, desça o peso em direção à testa flexionando só o cotovelo, e estenda de volta.',
+    'Mergulho no banco': 'Mãos apoiadas na beira do banco, desça o corpo flexionando os cotovelos e empurre de volta.',
+    'Agachamento livre': 'Pés na largura dos ombros, desça como se fosse sentar, joelhos alinhados com os pés, e suba.',
+    'Leg press 45°': 'Pés na plataforma na largura dos ombros, desça controlado até 90° de joelho e empurre de volta.',
+    'Cadeira extensora': 'Sentado, estenda as pernas até quase esticar, controlando a descida.',
+    'Afundo ou passada': 'Dê um passo à frente e desça até os dois joelhos ficarem a cerca de 90°, sem o joelho da frente passar do pé.',
+    'Stiff (levantamento romeno)': 'Pernas quase esticadas, desça o peso deslizando perto das pernas mantendo a coluna reta, e suba contraindo o glúteo.',
+    'Mesa flexora': 'Deitado de bruços, flexione os joelhos trazendo o peso em direção ao glúteo.',
+    'Cadeira flexora': 'Sentado, flexione os joelhos puxando o peso para baixo e para trás.',
+    'Elevação pélvica (hip thrust)': 'Costas apoiadas no banco, eleve o quadril contraindo o glúteo até o corpo ficar reto.',
+    'Panturrilha em pé': 'Em pé, suba na ponta dos pés o máximo possível e desça controlado até alongar a panturrilha.',
+    'Panturrilha sentado': 'Sentado, com peso sobre os joelhos, suba na ponta dos pés e desça controlado.',
+    'Prancha abdominal': 'Apoiado nos antebraços e pontas dos pés, mantenha o corpo reto, sem deixar o quadril cair ou subir.',
+    'Elevação de pernas': 'Deitado, eleve as pernas esticadas (ou levemente flexionadas) até 90° e desça sem tocar o chão.',
+    'Prancha lateral': 'Apoiado em um antebraço e na lateral do pé, mantenha o corpo reto, quadril elevado.',
+    'Abdominal na polia': 'Ajoelhado de frente para a polia, flexione o tronco contraindo o abdômen, sem puxar com os braços.'
+  };
+
+  function renderExercicioItem(nome) {
+    var info = exercicioInfo[nome] || 'Mantenha a postura estável e o movimento controlado, sem usar impulso.';
+    var videoUrl = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(nome + ' execução exercício');
+    return '<li><details class="exercicio">' +
+      '<summary class="ex-name">' + nome + '</summary>' +
+      '<div class="exercicio-detalhe"><p>' + info + '</p><a href="' + videoUrl + '" target="_blank" rel="noopener noreferrer">▶ Ver vídeos de demonstração</a></div>' +
+      '</details></li>';
+  }
+
+  var labelGrupos = {
+    'Full Body A': ['quadriceps', 'peito', 'costas', 'core'],
+    'Full Body B': ['posterior', 'ombro', 'biceps', 'triceps'],
+    'Full Body C': ['quadriceps', 'costas', 'peito', 'core'],
+    'Push — Peito, Ombro e Tríceps': ['peito', 'ombro', 'triceps'],
+    'Pull — Costas e Bíceps': ['costas', 'biceps', 'core'],
+    'Pernas Completo': ['quadriceps', 'posterior', 'panturrilha', 'core'],
+    'Superiores A': ['peito', 'costas', 'ombro'],
+    'Superiores B': ['ombro', 'biceps', 'triceps', 'costas'],
+    'Inferiores A': ['quadriceps', 'panturrilha', 'core'],
+    'Inferiores B': ['posterior', 'quadriceps', 'core'],
+    'Superiores — foco em pontos fracos': ['ombro', 'biceps', 'triceps'],
+    'Full Body / Core': ['quadriceps', 'peito', 'costas', 'core']
+  };
+
+  function divisaoForca(numDias, nivel) {
+    if (numDias <= 0) return [];
+    if (numDias === 1) return ['Full Body A'];
+    if (numDias === 2) return ['Full Body A', 'Full Body B'];
+    if (numDias === 3) {
+      return nivel === 'avancado'
+        ? ['Push — Peito, Ombro e Tríceps', 'Pull — Costas e Bíceps', 'Pernas Completo']
+        : ['Full Body A', 'Full Body B', 'Full Body C'];
+    }
+    if (numDias === 4) return ['Superiores A', 'Inferiores A', 'Superiores B', 'Inferiores B'];
+    return ['Push — Peito, Ombro e Tríceps', 'Pull — Costas e Bíceps', 'Pernas Completo', 'Superiores — foco em pontos fracos', 'Full Body / Core'];
+  }
+
+  function montarTreino(grupos, nivel) {
+    var total = nivel === 'iniciante' ? 5 : (nivel === 'intermediario' ? 6 : 7);
+    var lista = [];
+    var idx = {};
+    grupos.forEach(function (g) { idx[g] = 0; });
+    var gi = 0;
+    while (lista.length < total) {
+      var g = grupos[gi % grupos.length];
+      var pool = pools[g];
+      lista.push(pool[idx[g] % pool.length]);
+      idx[g]++;
+      gi++;
+    }
+    return lista;
+  }
+
+  var prescricaoForca = {
+    emagrecimento: '3 séries × 15-20 rep · descanso 30-45s (estilo circuito)',
+    hipertrofia: '4 séries × 8-12 rep · descanso 60-90s',
+    manutencao: '3 séries × 10-12 rep · descanso 60s',
+    performance: '4 séries × 6-10 rep · descanso 90-120s (foco em força)'
+  };
+  var duracaoForca = {
+    iniciante: '≈ 50-60 min',
+    intermediario: '≈ 55-65 min',
+    avancado: '≈ 60-70 min'
+  };
+  var aquecimentoForca = 'Aquecimento: 5-8 min de mobilidade + 1 série leve (metade da carga) do primeiro exercício.';
+
+  function detalheCardio(nivel, objetivo) {
+    var base = {
+      iniciante: { tipo: 'Caminhada rápida ou bicicleta ergométrica', duracao: '25-30 min', intensidade: 'leve a moderada — RPE 4-5/10, dá pra conversar' },
+      intermediario: { tipo: 'Corrida leve/moderada, bike ou elíptico', duracao: '30-35 min', intensidade: 'moderada — RPE 6/10, com 4-6 tiros de 1 min mais intensos' },
+      avancado: { tipo: 'HIIT ou corrida intervalada', duracao: '30-40 min', intensidade: 'alta — RPE 7-9/10, blocos de 30-60s com recuperação ativa' }
+    }[nivel];
+    var duracao = base.duracao;
+    if (objetivo === 'emagrecimento') {
+      duracao = nivel === 'iniciante' ? '30-35 min' : (nivel === 'intermediario' ? '35-45 min' : '40-50 min');
+    } else if (objetivo === 'hipertrofia') {
+      duracao = nivel === 'iniciante' ? '15-20 min' : '20-25 min';
+    }
+    return { tipo: base.tipo, duracao: duracao, intensidade: base.intensidade };
+  }
+
+  var fullWeek = ['Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado', 'Domingo'];
+
+  function definirCardioCount(diasTotal, objetivo) {
+    var ratio = { emagrecimento: 0.55, hipertrofia: 0.28, manutencao: 0.4, performance: 0.45 }[objetivo];
+    var n = Math.round(diasTotal * ratio);
+    n = Math.max(1, Math.min(n, diasTotal - 1));
+    return n;
+  }
+
+  function intercalar(numForca, numCardio) {
+    var seq = [];
+    var f = 0, c = 0;
+    var total = numForca + numCardio;
+    for (var i = 0; i < total; i++) {
+      var forcaRestante = numForca - f;
+      var cardioRestante = numCardio - c;
+      if (forcaRestante <= 0) { seq.push('cardio'); c++; continue; }
+      if (cardioRestante <= 0) { seq.push('forca'); f++; continue; }
+      if ((f / numForca) <= (c / numCardio)) { seq.push('forca'); f++; }
+      else { seq.push('cardio'); c++; }
+    }
+    return seq;
+  }
+
+  /* ---------------- Diet data ---------------- */
+  var foods = {
+    carnivora: {
+      proteinaForca: ['costela bovina assada', 'cupim assado', 'acém ou músculo cozido', 'carne moída (mais gordurosa)'],
+      proteinaCardio: ['patinho ou coxão mole grelhado', 'peito de frango grelhado', 'ovos cozidos'],
+      proteinaPadrao: ['coxa ou sobrecoxa de frango com pele', 'ovos fritos na manteiga', 'carne moída', 'bacon com ovos'],
+      gordura: ['manteiga 100% natural', 'ghee', 'toucinho ou bacon', 'gordura da própria carne'],
+      carboEnergia: ['mel', 'banana', 'batata-doce ou mandioca cozida', 'arroz branco (porção extra)']
+    },
+    vegano: {
+      proteinaForca: ['tofu ou tempeh grelhado (porção maior)', 'feijão ou lentilha com arroz (dobre a porção)', 'grão-de-bico com quinoa'],
+      proteinaCardio: ['tofu grelhado', 'whey vegano (ervilha ou arroz)', 'edamame'],
+      proteinaPadrao: ['feijão ou lentilha', 'tofu', 'grão-de-bico'],
+      gordura: ['azeite de oliva', 'abacate', 'castanhas', 'pasta de amendoim'],
+      carboBase: ['arroz', 'batata-doce', 'aveia', 'quinoa'],
+      carboEnergia: ['banana ou fruta da estação', 'mel ou melado', 'arroz ou batata-doce']
+    }
+  };
+  var veggies = ['brócolis', 'folhas verdes (couve, espinafre, rúcula)', 'tomate', 'cenoura', 'abobrinha'];
+
+  function pick(arr, i) { return arr[i % arr.length]; }
+  function cap(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+  function fraseGordura(item) {
+    if (item === 'azeite de oliva') return 'um fio de azeite de oliva';
+    if (item.indexOf('manteiga') === 0 || item === 'ghee') return 'uma colherada de ' + item;
+    return 'uma porção de ' + item;
+  }
+
+  var blurbDia = {
+    carnivora: {
+      forca: 'Dia de força: capriche na carne e na gordura — energia de sobra e mais recuperação muscular.',
+      cardio: 'Dia de cardio: um pouco mais de carboidrato para ter gás no treino.',
+      descanso: 'Dia de descanso: refeições equilibradas, sem ajuste extra.'
+    },
+    vegano: {
+      forca: 'Dia de força: capriche na proteína vegetal e na gordura boa — energia de sobra e mais recuperação muscular.',
+      cardio: 'Dia de cardio: um pouco mais de carboidrato para ter gás no treino.',
+      descanso: 'Dia de descanso: refeições equilibradas, sem ajuste extra.'
+    }
+  };
+
+  function montarRefeicao(f, tipoDia, restricao, i) {
+    var proteinaPool = tipoDia === 'forca' ? (f.proteinaForca || f.proteinaPadrao)
+      : tipoDia === 'cardio' ? (f.proteinaCardio || f.proteinaPadrao)
+      : f.proteinaPadrao;
+    var proteina = cap(pick(proteinaPool, i));
+    var gordura = fraseGordura(pick(f.gordura, i));
+
+    if (restricao === 'carnivora') {
+      var base = proteina + ' + ' + gordura + ' à vontade, com sal e temperos naturais a gosto.';
+      if (tipoDia === 'cardio') {
+        return base + ' Capriche no acompanhamento de ' + pick(f.carboEnergia, i) + ' — hoje o corpo pede mais energia rápida para o treino.';
+      }
+      return base + ' Se ainda sentir fome, complemente com ' + pick(f.carboEnergia, i) + '.';
+    }
+
+    if (tipoDia === 'forca') {
+      return proteina + ' + ' + pick(f.carboBase, i) + ' + ' + gordura + ' + ' + pick(veggies, i) + ' à vontade.';
+    }
+    if (tipoDia === 'cardio') {
+      return proteina + ' + ' + pick(f.carboEnergia, i) + ' (porção extra — combustível para o cardio de hoje) + ' + pick(veggies, i) + ' à vontade.';
+    }
+    return proteina + ' + ' + pick(f.carboBase, i) + ' + ' + gordura + ' + ' + pick(veggies, i) + ' à vontade.';
+  }
+
+  function gerarDietaSemana(dados, mapaTreinoDias) {
+    var f = foods[dados.restricao] || foods.carnivora;
+    var doisRefeicoes = dados.objetivo === 'emagrecimento';
+    var nomesRefeicao = doisRefeicoes ? ['Almoço', 'Jantar'] : ['Café da manhã', 'Almoço', 'Jantar'];
+    return fullWeek.map(function (dia, di) {
+      var info = mapaTreinoDias[dia];
+      var tipoDia = info ? info.tipo : 'descanso';
+      var refeicoes = nomesRefeicao.map(function (nome, ri) {
+        var tipoEfetivo = nome === 'Café da manhã' ? 'descanso' : tipoDia;
+        return { nome: nome, texto: montarRefeicao(f, tipoEfetivo, dados.restricao, di * 3 + ri) };
+      });
+      var blurbSet = blurbDia[dados.restricao] || blurbDia.carnivora;
+      return { dia: dia, tipoDia: tipoDia, blurb: blurbSet[tipoDia], refeicoes: refeicoes, reffe: reffeSugestao(tipoDia, dados.restricao, di) };
+    });
+  }
+
+  /* ---------------- Cardápio Reffê (cardápio de estreia, jul/2026) ---------------- */
+  var reffeCardapio = {
+    forca: [
+      { nome: 'Cupim com arroz, feijão e farofa', cozinha: 'Marmitaria Fit Food', preco: 'R$ 35,80', peso: '350 g', icone: 'carne' },
+      { nome: 'Alcatra em tiras acebolada com arroz, feijão e purê de batatas', cozinha: 'Club Fit', preco: 'R$ 35,90', peso: '300 g', icone: 'carne' },
+      { nome: 'Fraldinha com arroz e feijão', cozinha: 'Marmitaria Fit Food', preco: 'R$ 35,80', peso: '350 g', icone: 'carne' },
+      { nome: 'Feijoada leve com bisteca de porco e farofa', cozinha: 'Club Fit', preco: 'R$ 33,90', peso: '300 g', icone: 'carne' },
+      { nome: 'Frango cremoso à la crème com batata-doce e brócolis', cozinha: 'Magrelettes Gourmet', preco: 'R$ 41,00', peso: '300 g', icone: 'frango' }
+    ],
+    cardio: [
+      { nome: 'Farfalle cremoso com frango desfiado', cozinha: 'Pronto Light', preco: 'R$ 33,00', peso: '300 g', icone: 'massa' },
+      { nome: 'Filé de sobrecoxa com penne ao sugo', cozinha: 'Marmitaria Fit Food', preco: 'R$ 33,80', peso: '350 g', icone: 'frango' },
+      { nome: 'Salmão oriental com arroz e edamame', cozinha: 'Pronto Light', preco: 'R$ 41,00', peso: '300 g', icone: 'peixe' },
+      { nome: 'Almôndegas caseiras com arroz e legumes', cozinha: 'Pronto Light', preco: 'R$ 35,00', peso: '300 g', icone: 'carne' }
+    ],
+    descanso: [
+      { nome: 'Carne moída, arroz branco e feijão carioca', cozinha: 'Pronto Light', preco: 'R$ 26,00', peso: '300 g', icone: 'carne' },
+      { nome: 'Frango gratinado e arroz com brócolis', cozinha: 'Marmitaria Fit Food', preco: 'R$ 28,00', peso: '350 g', icone: 'frango' },
+      { nome: 'Mignon ao molho mostarda com arroz e legumes', cozinha: 'Pronto Light', preco: 'R$ 41,00', peso: '300 g', icone: 'carne' },
+      { nome: 'Carne desfiada com purê de mandioca e pesto de agrião', cozinha: 'Magrelettes Gourmet', preco: 'R$ 41,00', peso: '300 g', icone: 'carne' },
+      { nome: 'Saint Peter com creme de alho-poró e legumes', cozinha: 'Magrelettes Gourmet', preco: 'R$ 49,00', peso: '240 g', icone: 'peixe' }
+    ]
+  };
+  var reffeVeganoSugestao = { nome: 'Spaghetti ao molho de tomate italiano e manjericão, sem glúten', cozinha: 'Magrelettes Gourmet', preco: 'R$ 28,00', peso: '300 g', icone: 'massa' };
+
+  function reffeSugestao(tipoDia, restricao, i) {
+    if (restricao !== 'carnivora') return null;
+    var lista = reffeCardapio[tipoDia] || reffeCardapio.descanso;
+    return pick(lista, i);
+  }
+
+  /* ---------------- Core calculations ---------------- */
+  function calcularIMC(peso, alturaCm) {
+    var m = alturaCm / 100;
+    return peso / (m * m);
+  }
+  function classificarIMC(imc) {
+    if (imc < 18.5) return 'Abaixo do peso';
+    if (imc < 25) return 'Peso normal';
+    if (imc < 30) return 'Sobrepeso';
+    if (imc < 35) return 'Obesidade grau I';
+    if (imc < 40) return 'Obesidade grau II';
+    return 'Obesidade grau III';
+  }
+  function calcularBMR(sexo, peso, alturaCm, idade) {
+    var base = 10 * peso + 6.25 * alturaCm - 5 * idade;
+    return sexo === 'M' ? base + 5 : base - 161;
+  }
+  var fatoresAtividade = { sedentario: 1.2, leve: 1.375, moderado: 1.55, ativo: 1.725, muitoAtivo: 1.9 };
+  function calcularCalorias(tdee, objetivo) {
+    var mult = { emagrecimento: 0.8, hipertrofia: 1.12, manutencao: 1.0, performance: 1.05 }[objetivo];
+    return tdee * mult;
+  }
+  function calcularMacros(peso, calorias, objetivo, restricao) {
+    var protPorKg = { emagrecimento: 2.2, hipertrofia: 2.0, manutencao: 1.8, performance: 2.0 }[objetivo];
+    if (restricao === 'carnivora') protPorKg = Math.max(protPorKg, 2.2);
+    var proteinaG = peso * protPorKg;
+    var proteinaCal = proteinaG * 4;
+    var carboFracao = restricao === 'carnivora' ? 0.10 : null;
+    var gorduraCal, carboCal;
+    if (carboFracao !== null) {
+      carboCal = calorias * carboFracao;
+      gorduraCal = Math.max(calorias - proteinaCal - carboCal, 0);
+    } else {
+      gorduraCal = calorias * 0.27;
+      carboCal = Math.max(calorias - proteinaCal - gorduraCal, 0);
+    }
+    var gorduraG = gorduraCal / 9;
+    var carboG = carboCal / 4;
+    return { proteinaG: proteinaG, gorduraG: gorduraG, carboG: carboG };
+  }
+
+  var objetivoLabel = {
+    emagrecimento: 'Emagrecimento',
+    hipertrofia: 'Ganho de massa',
+    manutencao: 'Manutenção',
+    performance: 'Performance'
+  };
+
+  /* ---------------- Render ---------------- */
+  function fmt(n) { return Math.round(n).toLocaleString('pt-BR'); }
+
+  var ICON_FORCA = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="1" y="9" width="3" height="6" rx="1"/><rect x="20" y="9" width="3" height="6" rx="1"/><rect x="4" y="7" width="2.5" height="10" rx="1"/><rect x="17.5" y="7" width="2.5" height="10" rx="1"/><line x1="6.5" y1="12" x2="17.5" y2="12"/></svg>';
+  var ICON_CARDIO = '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="1,12 6,12 9,4 13,20 16,12 23,12"/></svg>';
+  var ICON_DESCANSO = '<svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z"/></svg>';
+  var ICON_REFFE = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="5" y1="9" x2="19" y2="9"/><line x1="8" y1="5" x2="8" y2="6.5"/><line x1="8" y1="12" x2="8" y2="13.5"/></svg>';
+
+  var ICONES_PRATO = {
+    carne: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13.5c0-5 4.5-9.5 10-9.5 3 0 5.5 2 5.5 4.8 0 2.3-1.3 3.7-3.7 3.7-4.3 0-7.8 3.2-7.8 7.3 0 1.8-2.2 2.7-3.7 1.2-1.1-1.1-1.1-3-0.3-3.9z"/><circle cx="9.3" cy="14.2" r="0.9" fill="currentColor" stroke="none"/><circle cx="12.4" cy="11" r="0.9" fill="currentColor" stroke="none"/></svg>',
+    frango: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4c3.2 0 5.5 2.4 5.5 5.3 0 2-1 3.7-2.8 4.7l-4.4 4.4a3.1 3.1 0 1 1-4.4-4.4l4.4-4.4C14.3 8.2 15 5.6 15 4z"/><path d="M8.3 17.7l-2.6 2.6"/></svg>',
+    peixe: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12c3-4 8-6.5 12-6.5 3.3 0 6 2.6 6 6.5s-2.7 6.5-6 6.5c-4 0-9-2.5-12-6.5z"/><path d="M20.5 12l3-3.2v6.4z"/><circle cx="7.8" cy="10.8" r="0.9" fill="currentColor" stroke="none"/></svg>',
+    massa: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5h18a9 9 0 0 1-18 0z"/><path d="M7.5 11.5c0-2 1.2-3 1.2-5.2M12 11.5c0-2 1.2-3 1.2-5.2M16.5 11.5c0-2 1.2-3 1.2-5.2"/></svg>'
+  };
+
+  function reffeFotoHtml(dish) {
+    return '<span class="reffe-foto">' + (ICONES_PRATO[dish.icone] || ICONES_PRATO.carne) + '</span>';
+  }
+
+  function renderStats(dados) {
+    var statGrid = document.getElementById('statGrid');
+    var caloriasNote = dados.objetivo === 'emagrecimento' ? 'déficit ~20%' :
+      dados.objetivo === 'hipertrofia' ? 'superávit ~12%' :
+      dados.objetivo === 'performance' ? 'superávit ~5%' : 'calorias de manutenção';
+
+    var items = [
+      { label: 'IMC', value: dados.imc.toFixed(1), note: dados.imcClasse },
+      { label: 'Taxa Metabólica Basal', value: fmt(dados.bmr), unit: 'kcal/dia', note: 'energia em repouso total' },
+      { label: 'Gasto Energético Total', value: fmt(dados.tdee), unit: 'kcal/dia', note: 'TMB × nível de atividade' },
+      { label: 'Meta calórica diária', value: fmt(dados.metaCalorica), unit: 'kcal/dia', note: caloriasNote, accent: true },
+      { label: 'Proteína', value: fmt(dados.macros.proteinaG), unit: 'g/dia' },
+      { label: 'Carboidratos', value: fmt(dados.macros.carboG), unit: 'g/dia', note: dados.restricao === 'carnivora' ? 'só de fontes naturais (fruta, mel, mandioca)' : null },
+      { label: 'Gorduras', value: fmt(dados.macros.gorduraG), unit: 'g/dia', note: dados.restricao === 'carnivora' ? '100% de origem animal' : null },
+      { label: 'Água sugerida', value: (dados.aguaMl / 1000).toFixed(1), unit: 'L/dia' }
+    ];
+
+    statGrid.innerHTML = items.map(function (it) {
+      return '<div class="stat' + (it.accent ? ' accent-pink' : '') + '">' +
+        '<div class="label">' + it.label + '</div>' +
+        '<div class="value">' + it.value + (it.unit ? ' <small>' + it.unit + '</small>' : '') + '</div>' +
+        (it.note ? '<div class="note">' + it.note + '</div>' : '') +
+        '</div>';
+    }).join('');
+  }
+
+  function gerarMapaSemana(dados) {
+    var diasTotal = dados.diasSemana;
+    var cardioCount = definirCardioCount(diasTotal, dados.objetivo);
+    var forcaCount = diasTotal - cardioCount;
+    var labelsForca = divisaoForca(forcaCount, dados.nivelTreino);
+    var seq = intercalar(forcaCount, cardioCount);
+    var diasTreino = dados.diasTreino;
+
+    var mapaTreinoDias = {};
+    var fi = 0;
+    seq.forEach(function (tipo, i) {
+      var dia = diasTreino[i];
+      if (tipo === 'forca') {
+        var label = labelsForca[fi % labelsForca.length];
+        mapaTreinoDias[dia] = { tipo: 'forca', titulo: label, exercicios: montarTreino(labelGrupos[label], dados.nivelTreino) };
+        fi++;
+      } else {
+        var cd = detalheCardio(dados.nivelTreino, dados.objetivo);
+        mapaTreinoDias[dia] = { tipo: 'cardio', titulo: cd.tipo, duracao: cd.duracao, intensidade: cd.intensidade };
+      }
+    });
+    return mapaTreinoDias;
+  }
+
+  function renderWeek(dados, mapaTreinoDias) {
+    var weekGrid = document.getElementById('weekGrid');
+    var html = fullWeek.map(function (dia) {
+      var info = mapaTreinoDias[dia];
+      if (!info) {
+        return '<div class="day-card descanso">' +
+          '<div class="day-head"><span class="day-name">' + dia + '</span><span class="chip descanso">' + ICON_DESCANSO + ' Descanso</span></div>' +
+          '<div class="day-body"><p class="descanso-txt">Recuperação ativa: alongamento leve, caminhada tranquila ou mobilidade. Deixe o corpo absorver o treino.</p></div>' +
+          '</div>';
+      }
+      if (info.tipo === 'forca') {
+        var exList = info.exercicios.map(renderExercicioItem).join('');
+        return '<div class="day-card forca">' +
+          '<div class="day-head"><span class="day-name">' + dia + '</span><span class="chip forca">' + ICON_FORCA + ' Força</span></div>' +
+          '<div class="day-body"><div class="day-content">' +
+            '<div class="day-info">' +
+              '<p class="titulo">' + info.titulo + ' <span class="duracao">' + duracaoForca[dados.nivelTreino] + '</span></p>' +
+              '<p class="aquecimento">' + aquecimentoForca + '</p>' +
+              '<p class="prescricao">' + prescricaoForca[dados.objetivo] + '</p>' +
+            '</div>' +
+            '<ul class="day-exercises">' + exList + '</ul>' +
+          '</div></div></div>';
+      }
+      return '<div class="day-card cardio">' +
+        '<div class="day-head"><span class="day-name">' + dia + '</span><span class="chip cardio">' + ICON_CARDIO + ' Cardio</span></div>' +
+        '<div class="day-body">' +
+          '<p class="titulo">' + info.titulo + '</p>' +
+          '<p class="prescricao">' + info.duracao + ' · ' + info.intensidade + '</p>' +
+        '</div></div>';
+    }).join('');
+
+    weekGrid.innerHTML = html;
+  }
+
+  function renderDieta(dados, mapaTreinoDias) {
+    var container = document.getElementById('dietWeekGrid');
+    var dietaSemana = gerarDietaSemana(dados, mapaTreinoDias);
+    var chipLabel = { forca: 'Força', cardio: 'Cardio', descanso: 'Descanso' };
+    var chipIcon = { forca: ICON_FORCA, cardio: ICON_CARDIO, descanso: ICON_DESCANSO };
+
+    var notaJejum = dados.objetivo === 'emagrecimento'
+      ? '<p class="diet-note">Neste plano você faz só 2 refeições por dia — Almoço e Jantar. Pela manhã, água, café ou chá sem açúcar até a primeira refeição.</p>'
+      : '';
+
+    var notaReffe = dados.restricao === 'carnivora'
+      ? '<div class="reffe-note"><span class="reffe-note-icon">' + ICON_REFFE + '</span><p><strong>Parceria Reffê:</strong> em cada dia, uma sugestão de prato da geladeira Reffê do prédio para o almoço, escolhida pelo perfil do treino do dia — sem precisar cozinhar. Cardápio de estreia (jul/2026), sujeito a rotação quinzenal — confira o mix atual no QR Code da geladeira.</p></div>'
+      : '<div class="reffe-note"><span class="reffe-note-icon">' + ICON_REFFE + '</span><p><strong>Parceria Reffê:</strong> o cardápio de estreia da geladeira do prédio é focado em pratos com carne, frango ou peixe. A opção mais próxima do perfil vegano é o <em>' + reffeVeganoSugestao.nome + '</em> (' + reffeVeganoSugestao.cozinha + ' · ' + reffeVeganoSugestao.preco + ' · ' + reffeVeganoSugestao.peso + ') — vale confirmar no local se não leva queijo. A Club Fit já tem linha vegana no catálogo completo e deve entrar em rotação nas próximas semanas.</p></div>';
+
+    var cards = dietaSemana.map(function (d) {
+      var refeicoesHtml = d.refeicoes.map(function (r) {
+        var reffeHtml = '';
+        if (r.nome === 'Almoço' && d.reffe) {
+          reffeHtml = '<div class="diet-meal-reffe">' + reffeFotoHtml(d.reffe) + '<span><span class="reffe-tag">' + ICON_REFFE + ' REFFÊ</span> ' + d.reffe.nome + '<br /><span class="diet-meal-reffe-meta">' + d.reffe.cozinha + ' · ' + d.reffe.preco + ' · ' + d.reffe.peso + '</span></span></div>';
+        }
+        return '<div class="diet-meal"><div class="diet-meal-name">' + r.nome + '</div><p>' + r.texto + '</p>' + reffeHtml + '</div>';
+      }).join('');
+      return '<div class="day-card ' + d.tipoDia + '">' +
+        '<div class="day-head"><span class="day-name">' + d.dia + '</span><span class="chip ' + d.tipoDia + '">' + chipIcon[d.tipoDia] + ' ' + chipLabel[d.tipoDia] + '</span></div>' +
+        '<div class="day-body">' +
+          '<p class="diet-blurb">' + d.blurb + '</p>' +
+          '<div class="diet-meals-row">' + refeicoesHtml + '</div>' +
+        '</div></div>';
+    }).join('');
+
+    container.innerHTML = notaJejum + notaReffe + cards;
+  }
+
+  function renderTips(dados) {
+    var tipsList = document.getElementById('tipsList');
+    var tips = [
+      'Beba cerca de ' + (dados.aguaMl / 1000).toFixed(1) + ' L de água por dia, distribuídos ao longo das refeições e do treino.',
+      'Durma de 7 a 9 horas por noite — é quando ocorre a maior parte da recuperação muscular e hormonal.',
+      'Aqueça 5-10 min antes de cada treino e reserve alguns minutos de alongamento leve ao final.',
+      'Dê pelo menos 48h de descanso para o mesmo grupo muscular antes de treiná-lo pesado de novo.',
+      'A cada 1-2 semanas, tente progredir a carga, as repetições ou a dificuldade do exercício (sobrecarga progressiva).',
+      'Reavalie peso, medidas e energia a cada 2-4 semanas e ajuste as calorias se o progresso estagnar.'
+    ];
+    if (dados.restricao === 'carnivora') {
+      tips.push('Use o método dos dois pratos: coma carne e gordura animal até saciar primeiro; carboidrato natural (fruta, mel, mandioca) é só um complemento, se ainda houver fome.');
+      tips.push('Capriche no sal e considere água com eletrólitos, principalmente nas primeiras semanas sem carboidrato processado.');
+      tips.push('Escolha cortes com gordura (não os mais magros) e prefira manteiga 100% natural ou ghee para cozinhar — nada de óleo vegetal ou de semente.');
+    } else if (dados.objetivo === 'emagrecimento') {
+      tips.push('Priorize fontes de proteína e vegetais nas refeições para chegar satisfeito com menos calorias.');
+    } else if (dados.objetivo === 'hipertrofia') {
+      tips.push('Não pule refeições — o superávit calórico consistente é tão importante quanto o treino para ganhar massa.');
+    }
+    tipsList.innerHTML = tips.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  }
+
+  /* ---------------- Form handling ---------------- */
+  var form = document.getElementById('perfilForm');
+  var resultados = document.getElementById('resultados');
+
+  function limparErros() {
+    ['idade', 'peso', 'altura', 'sexo', 'diasTreino'].forEach(function (id) {
+      document.getElementById('err-' + id).textContent = '';
+    });
+  }
+
+  function lerDiasTreino(fd) {
+    var selecionados = fd.getAll('diasTreino');
+    return fullWeek.filter(function (dia) { return selecionados.indexOf(dia) !== -1; });
+  }
+
+  function validar(fd) {
+    limparErros();
+    var ok = true;
+    var idade = parseFloat(fd.get('idade'));
+    var peso = parseFloat(fd.get('peso'));
+    var altura = parseFloat(fd.get('altura'));
+    var sexo = fd.get('sexo');
+    var diasTreino = lerDiasTreino(fd);
+
+    if (!idade || idade < 14 || idade > 90) {
+      document.getElementById('err-idade').textContent = 'Informe uma idade entre 14 e 90 anos.';
+      ok = false;
+    }
+    if (!peso || peso < 30 || peso > 300) {
+      document.getElementById('err-peso').textContent = 'Informe um peso entre 30 e 300 kg.';
+      ok = false;
+    }
+    if (!altura || altura < 120 || altura > 230) {
+      document.getElementById('err-altura').textContent = 'Informe uma altura entre 120 e 230 cm.';
+      ok = false;
+    }
+    if (!sexo) {
+      document.getElementById('err-sexo').textContent = 'Selecione uma opção.';
+      ok = false;
+    }
+    if (diasTreino.length < 3 || diasTreino.length > 6) {
+      document.getElementById('err-diasTreino').textContent = 'Selecione entre 3 e 6 dias de treino.';
+      ok = false;
+    }
+    return ok;
+  }
+
+  function gerarPlano(fd) {
+    var idade = parseFloat(fd.get('idade'));
+    var peso = parseFloat(fd.get('peso'));
+    var altura = parseFloat(fd.get('altura'));
+    var sexo = fd.get('sexo');
+    var nivelAtividade = fd.get('nivelAtividade');
+    var objetivo = fd.get('objetivo');
+    var nivelTreino = fd.get('nivelTreino');
+    var diasTreino = lerDiasTreino(fd);
+    var diasSemana = diasTreino.length;
+    var restricao = fd.get('restricao');
+
+    var imc = calcularIMC(peso, altura);
+    var bmr = calcularBMR(sexo, peso, altura, idade);
+    var tdee = bmr * fatoresAtividade[nivelAtividade];
+    var metaCalorica = calcularCalorias(tdee, objetivo);
+    var macros = calcularMacros(peso, metaCalorica, objetivo, restricao);
+    var aguaMl = peso * 35;
+
+    var dados = {
+      nome: fd.get('nome'),
+      idade: idade, peso: peso, altura: altura, sexo: sexo,
+      nivelAtividade: nivelAtividade, objetivo: objetivo, nivelTreino: nivelTreino,
+      diasSemana: diasSemana, diasTreino: diasTreino, restricao: restricao,
+      imc: imc, imcClasse: classificarIMC(imc),
+      bmr: bmr, tdee: tdee, metaCalorica: metaCalorica, macros: macros, aguaMl: aguaMl
+    };
+
+    var mapaTreinoDias = gerarMapaSemana(dados);
+
+    renderStats(dados);
+    renderWeek(dados, mapaTreinoDias);
+    renderDieta(dados, mapaTreinoDias);
+    renderTips(dados);
+
+    resultados.classList.add('show');
+    resultados.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+
+    try {
+      var perfilSalvo = {};
+      fd.forEach(function (valor, chave) {
+        if (chave === 'diasTreino') {
+          if (!perfilSalvo.diasTreino) perfilSalvo.diasTreino = [];
+          perfilSalvo.diasTreino.push(valor);
+        } else {
+          perfilSalvo[chave] = valor;
+        }
+      });
+      localStorage.setItem('treinoapp_perfil', JSON.stringify(perfilSalvo));
+    } catch (e) {}
+  }
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var fd = new FormData(form);
+    if (!validar(fd)) return;
+    gerarPlano(fd);
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', function () {
+    form.reset();
+    resultados.classList.remove('show');
+    limparErros();
+    try { localStorage.removeItem('treinoapp_perfil'); } catch (e) {}
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* ---------------- Premium detail view ---------------- */
+  var mainView = document.getElementById('mainView');
+  var premiumView = document.getElementById('premiumView');
+  var premiumExemplos = [
+    'Supino reto (barra ou halteres)', 'Supino inclinado com halteres', 'Crucifixo ou cross-over',
+    'Desenvolvimento com halteres', 'Elevação lateral', 'Elevação posterior',
+    'Tríceps corda (polia)', 'Tríceps testa'
+  ];
+  document.getElementById('premiumExList').innerHTML = premiumExemplos.map(renderExercicioItem).join('');
+
+  function mostrarView(view) {
+    var isPremium = view === 'premium';
+    premiumView.hidden = !isPremium;
+    mainView.hidden = isPremium;
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  document.getElementById('premiumBtn').addEventListener('click', function () {
+    location.hash = 'premium';
+  });
+  document.getElementById('voltarBtn').addEventListener('click', function () {
+    location.hash = '';
+  });
+  document.getElementById('premiumBtnFinal').addEventListener('click', function () {
+    document.getElementById('premiumNoteFinal').hidden = false;
+  });
+  window.addEventListener('hashchange', function () {
+    mostrarView(location.hash === '#premium' ? 'premium' : 'main');
+  });
+  mostrarView(location.hash === '#premium' ? 'premium' : 'main');
+
+  /* ---------------- Restore last profile ---------------- */
+  (function restaurar() {
+    var raw;
+    try { raw = localStorage.getItem('treinoapp_perfil'); } catch (e) { raw = null; }
+    if (!raw) return;
+    var saved;
+    try { saved = JSON.parse(raw); } catch (e) { return; }
+    Object.keys(saved).forEach(function (key) {
+      var els = form.elements[key];
+      if (!els) return;
+      var valor = saved[key];
+      if (Array.isArray(valor)) {
+        if (els instanceof RadioNodeList) {
+          for (var j = 0; j < els.length; j++) {
+            els[j].checked = valor.indexOf(els[j].value) !== -1;
+          }
+        } else {
+          els.checked = valor.indexOf(els.value) !== -1;
+        }
+        return;
+      }
+      if (els instanceof RadioNodeList) {
+        for (var i = 0; i < els.length; i++) {
+          if (els[i].value === valor) els[i].checked = true;
+        }
+      } else {
+        els.value = valor;
+      }
+    });
+    var fd = new FormData(form);
+    if (validar(fd)) gerarPlano(fd);
+    limparErros();
+  })();
+})();
+</script>
+</body>
+</html>
